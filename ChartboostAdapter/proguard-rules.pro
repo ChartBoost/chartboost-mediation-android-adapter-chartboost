@@ -1,23 +1,6 @@
-# Add project specific ProGuard rules here.
-# You can control the set of applied configuration files using the
-# proguardFiles setting in build.gradle.kts.
-#
-# For more details, see
-#   http://developer.android.com/guide/developing/tools/proguard.html
+# Consumer rules: R8 applies these to every app that uses this adapter.
 
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
-
-# Uncomment this to preserve the line number information for
-# debugging stack traces.
-#-keepattributes SourceFile,LineNumberTable
-
-# If you keep the line number information, uncomment this to
-# hide the original source file name.
-#-renamesourcefileattribute SourceFile
-
--keep class com.chartboost.** { *; }
+# The Chartboost SDK (com.chartboost.sdk) ships its own consumer rules, so it is left out here and the
+# app's R8 can shrink, optimize and obfuscate it. The rest of com.chartboost stays kept: Chartboost
+# Mediation creates this adapter and its own Core module by class name.
+-keep class !com.chartboost.sdk.**, com.chartboost.** { *; }
